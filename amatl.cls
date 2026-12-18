@@ -1,10 +1,8 @@
 % amatl.cls: academic poster class.
-% https://github.com/Richard7987/amatl-latex
 % License: MIT No Attribution (MIT-0).
 \NeedsTeXFormat{LaTeX2e}[2022-06-01]
 \ProvidesClass{amatl}[2026/12/18 v0.1.0 Academic poster]
 
-% Options -----------------------------------------------------------------
 \newcommand\amatl@size{a0}
 \newif\ifamatl@landscape
 \newcount\amatl@columns \amatl@columns=3
@@ -21,7 +19,6 @@
 
 \LoadClass{article}
 
-% Page size and scale -----------------------------------------------------
 % Every length scales with the page: s = sqrt(area / area of A0).
 \newdimen\amatl@pw \newdimen\amatl@ph
 \def\amatl@scale{1}
@@ -48,7 +45,6 @@
 ]{geometry}
 \pagestyle{empty}
 
-% Packages ----------------------------------------------------------------
 \RequirePackage{iftex}
 \RequirePackage[table]{xcolor}
 \RequirePackage{graphicx}
@@ -67,15 +63,13 @@
 \RequirePackage{scalefnt}
 \RequirePackage{eso-pic}
 \RequirePackage{ragged2e}
-\RequirePackage[protrusion=true, expansion=false]{microtype}
+\RequirePackage{microtype}
 
-% Fonts: Inter for text, Computer Modern for math ---------------------------
 \ifPDFTeX\RequirePackage[T1]{fontenc}\fi
 \IfFileExists{inter.sty}
   {\RequirePackage[sfdefault]{inter}}
   {\renewcommand\familydefault{\sfdefault}}
 
-% Font sizes relative to the base size ------------------------------------
 % Math is set 8 % larger than the text so Computer Modern matches Inter.
 \newdimen\amatl@fa \newdimen\amatl@fb
 \newcommand\amatl@fs[1]{%
@@ -102,10 +96,9 @@
 
 \setlength\parindent{0pt}
 \setlength\parskip{0.32em plus 0.1em}
-\setlength\emergencystretch{1em}
+\setlength\emergencystretch{1.5em}
+\tolerance=1000
 
-
-% Palette -----------------------------------------------------------------
 % Redefine any of these with \definecolor after \documentclass.
 \definecolor{primary}{HTML}{1F3B63}
 \definecolor{secondary}{HTML}{3B6EA8}
@@ -116,7 +109,6 @@
 \definecolor{onprimary}{HTML}{FFFFFF}
 \definecolor{onprimarymuted}{HTML}{C9D6EA}
 
-% Header ------------------------------------------------------------------
 \newcommand\amatl@title{Poster title}
 \newcommand\amatl@subtitle{}
 \newcommand\amatl@authors{}
@@ -139,7 +131,7 @@
 \newdimen\amatl@gutter
 
 \newcommand\amatl@info{%
-  \RaggedRight
+  \RaggedRight\hyphenpenalty=10000 \exhyphenpenalty=10000
   {\Huge\bfseries\color{onprimary}\amatl@title\par}%
   \ifx\amatl@subtitle\@empty\else
     \vspace{0.15em}{\LARGE\color{onprimary}\amatl@subtitle\par}%
@@ -190,7 +182,6 @@
       \hspace*{\amatl@mx}\raisebox{\amatl@mb}{\usebox\amatl@footbox}}}%
   \fi}
 
-% Sections ----------------------------------------------------------------
 \newcounter{amatlsection}
 \RenewDocumentCommand\section{s m}{%
   \par\needspace{6\baselineskip}%
@@ -206,7 +197,6 @@
 \renewcommand\subsection[1]{\par\needspace{3\baselineskip}%
   \vspace{0.6em}{\large\bfseries\color{primary}#1\par}\nobreak\vspace{0.2em}\@afterheading}
 
-% Callout and badge -------------------------------------------------------
 \newtcolorbox{callout}[1][]{
   enhanced, boxrule=0pt, frame hidden, colback=light,
   borderline west={0.22em}{0pt}{secondary},
@@ -219,15 +209,11 @@
     left=0.31em, right=0.31em, top=0.13em, bottom=0.13em]{%
     \scalefont{0.76}\bfseries\color{white}\strut #2}}
 
-% Inline code -------------------------------------------------------------
 \newcommand\code[1]{{\setlength\fboxsep{0.13em}\colorbox{light}{\ttfamily\small\strut #1}}}
 
-% Lists -------------------------------------------------------------------
 \setlist{itemsep=0.25em, topsep=0.4em, parsep=0pt, partopsep=0pt, leftmargin=1.5em, labelsep=0.5em}
 \setlist[itemize]{label={\tikz[baseline=-0.05em]\fill[secondary] (0,0) -- (0.48em,0.27em) -- (0,0.54em) -- cycle;}}
 
-% Tables ------------------------------------------------------------------
-% \begin{postertable}{Xrl} \hd{Head} & \hd{Head} & \hd{Head} \\ ... \end{postertable}
 \newcommand\hd[1]{\leavevmode\color{onprimary}\bfseries #1}
 \newenvironment{postertable}[1]{%
   \par\small\setlength\tabcolsep{0.46em}\renewcommand\arraystretch{1.3}%
@@ -235,7 +221,6 @@
   \noindent\tabularx{\linewidth}{#1}\rowcolor{primary}}
   {\endtabularx\par}
 
-% Captions ----------------------------------------------------------------
 \DeclareCaptionFont{amatlmuted}{\color{muted}}
 \DeclareCaptionLabelFormat{amatl}{\textcolor{primary}{\bfseries #1~#2}}
 \captionsetup{font={footnotesize,amatlmuted}, labelformat=amatl, labelsep=period,
@@ -247,7 +232,6 @@
 \setlength\abovecaptionskip{0.6em}
 \setlength\intextsep{0.7em plus 0.2em}
 
-% Placeholder box for figures you have not made yet ------------------------
 \newcommand\placeholder[2]{%
   \begin{tikzpicture}
     \draw[rounded corners=0.27em, fill=black!5, draw=black!30, dashed, line width=0.07em]
@@ -255,7 +239,6 @@
     \node[text=black!53] at (0.5\linewidth, #1/2) {#2};
   \end{tikzpicture}}
 
-% Layout ------------------------------------------------------------------
 \setlength\columnsep{\amatl@mm{18}}
 \setlength\multicolsep{0pt}
 \raggedcolumns
