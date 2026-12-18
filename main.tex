@@ -1,0 +1,148 @@
+% Amatl: academic poster template for LaTeX.
+% Compile with pdfLaTeX, XeLaTeX or LuaLaTeX.
+% More palettes, header layouts, charts and diagrams: Amatl Pro, https://nezzontli.xyz/shop/amatl-pro/
+\documentclass[a0, columns=3]{amatl}
+
+\title{Title of Your Research Poster}
+\subtitle{A clear subtitle that states the main finding in one line}
+\author{First Author, Second Author, Third Author}
+\affiliation{Department of Physics, Your University · Research Group or Lab}
+% \logo{\includegraphics[height=7cm]{logo.png}}
+% \headerright{\includegraphics[height=7cm]{qr.png}}
+
+\footer{%
+  \begin{minipage}[t]{0.23\linewidth}[1] A. Author, B. Author. Title of a cited paper. \emph{Journal} 12, 345 (2024).\end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}[2] C. Author. A book you relied on. Publisher, 2021.\end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}[3] D. Author et al. Another reference. \emph{Journal} 8, 90 (2023).\end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}[4] E. Author. Software or dataset used, version 1.0 (2025).\end{minipage}}
+
+\begin{document}
+
+\section{Abstract}
+State the question, the method and the main result in four or five sentences. Readers decide in a few seconds whether to stop at your poster, so lead with the finding, give one number that supports it, and say why it matters. Keep the rest of the poster for the evidence.
+
+\section{Motivation}
+Explain the problem the work addresses and what was missing before. One short paragraph is usually enough on a poster: the audience can ask you for details in person.
+
+\begin{callout}
+  \textbf{Goal:} write the objective in one sentence, the way you would say it to someone passing by.
+\end{callout}
+
+\begin{itemize}
+  \item Context that a non-specialist needs
+  \item What earlier approaches could not do
+  \item What this work adds
+\end{itemize}
+
+\section{Background}
+Introduce the concepts the reader needs to follow the poster: the physical model, the standard technique, or the definitions you will use later. Cite the key references [1, 2] and keep the notation consistent with the rest of the poster.
+
+\begin{figure}
+  \placeholder{29em}{illustration of the background}
+  \caption{An illustration of the system or concept studied.}
+\end{figure}
+
+\section{Data}
+\begin{table}
+  \caption{Describe what each dataset is used for and where it comes from.}
+  \begin{postertable}{Xrl}
+    \hd{Dataset} & \hd{Size} & \hd{Source} \\
+    Training set & 12\,000 & Survey A \\
+    Validation set & 3\,000 & Survey A \\
+    Independent test & 1\,500 & Survey B \\
+  \end{postertable}
+\end{table}
+Mention any selection criteria, cleaning steps, or known biases in the data.
+
+\section{Method}
+\begin{figure}
+  \placeholder{31em}{diagram of the method}
+  \caption{A diagram of the pipeline or the experimental setup.}
+\end{figure}
+
+Equations use the usual math mode:
+\[ \hat{y} = \arg\min_\theta \sum_{i=1}^{N} \bigl(y_i - f(x_i;\theta)\bigr)^2 + \lambda \lVert\theta\rVert^2 \]
+Code and identifiers look like \code{fit(model, data)} inside the text.
+
+\columnbreak
+
+\section{Results}
+\begin{figure}
+  \placeholder{34em}{main figure}
+  \caption{The central result of the poster. Make the caption readable on its own: what is plotted, and what the reader should notice.}
+\end{figure}
+
+\begin{figure}
+  \begin{minipage}[t]{0.485\linewidth}
+    \placeholder{22.7em}{figure}
+    \caption{A supporting result.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \placeholder{22.7em}{figure}
+    \caption{A comparison with a baseline.}
+  \end{minipage}
+\end{figure}
+
+\begin{callout}
+  \textbf{Key result:} one sentence with the number that matters most, e.g.\ a 35\,\% reduction in error compared to the baseline.
+\end{callout}
+
+\section{Comparison \badge{new}}
+\begin{table}
+  \caption{Tables get the palette: a colored header and striped rows.}
+  \begin{postertable}{Xrrr}
+    \hd{Method} & \hd{Accuracy} & \hd{Time (s)} & \hd{Memory} \\
+    Baseline & 0.81 & 120 & 2.1 GB \\
+    Previous work & 0.86 & 95 & 3.4 GB \\
+    \textbf{This work} & \textbf{0.91} & \textbf{40} & \textbf{1.2 GB} \\
+  \end{postertable}
+\end{table}
+Badges such as \badge{new} or \badge[green!50!black]{in progress} mark what changed since the last version.
+
+\section{Ablation study}
+Remove one component at a time and report how much each contributes to the final result [3].
+
+\begin{figure}
+  \placeholder{24em}{ablation figure}
+  \caption{Effect of removing each component on the main metric.}
+\end{figure}
+
+\columnbreak
+
+\section{Discussion}
+Interpret the results: what they mean, where they hold, and where they do not. Compare with previous work and mention alternative explanations.
+
+\begin{figure}
+  \placeholder{40em}{figure}
+  \caption{A figure that supports the discussion.}
+\end{figure}
+
+\section{Outlook}
+Describe where this work could lead: new datasets, other instruments, or applications outside the field [4].
+
+\begin{figure}
+  \placeholder{38em}{outlook figure}
+  \caption{A preview of ongoing work or a proposed extension.}
+\end{figure}
+
+\section{Limitations and future work}
+\begin{itemize}
+  \item What the method cannot do yet
+  \item Assumptions that may not hold in every case
+  \item Next experiments
+\end{itemize}
+\begin{enumerate}
+  \item First planned step
+  \item Second planned step
+  \item Long-term goal
+\end{enumerate}
+
+\section{Conclusions}
+\begin{callout}
+  Summarize the take-home message in two or three sentences. This is the part most people will remember.
+\end{callout}
+
+\section{Acknowledgements}
+{\small Thank the people, institutions, and funding agencies that made the work possible, and credit the data and software you used.\par}
+
+\end{document}
