@@ -56,11 +56,13 @@ Figures and tables stay where you put them. Change the colors by redefining `pri
 
 ## Amatl Pro
 
-Need charts, diagrams or a different look? **[Amatl Pro for LaTeX](https://nezzontli.xyz/shop/)** builds on this class with the same commands:
+Need charts, diagrams or a different look? **[Amatl Pro for LaTeX](https://nezzontli.xyz/shop/amatl-pro-latex/)** builds on this class with the same commands:
+
+![Three Amatl Pro example posters (physics, biology and computing) and its seven color palettes](docs/pro-preview.png)
 
 | | Amatl (this class) | Amatl Pro |
 |---|---|---|
-| Price | Free, MIT-0 | One-time payment |
+| Price | Free, MIT-0 | USD 14, one-time |
 | Color palettes | Navy, with manual overrides | 7 ready-made: navy, burgundy, forest, graphite, terracotta, violet, high contrast |
 | Header layouts | Title band | Title band, centered with two logos, minimal |
 | Page sizes | A0, A1 | A0, A1, A2, 36×48 in, 24×36 in |
@@ -70,7 +72,8 @@ Need charts, diagrams or a different look? **[Amatl Pro for LaTeX](https://nezzo
 | Empty space at the bottom of a column | Adjust by hand | `fillfigure` grows a figure to fill the column |
 | Bibliography | Manual footer | BibLaTeX references in columns |
 | Highlighted numbers | | `\stat{value}{label}` |
-| Examples | This template | 3 complete posters (source and PDF) and a PDF guide |
+| Code | One file | Split into modules: palettes, header, elements, charts, columns |
+| Examples | This template | 3 complete posters (source and PDF) |
 
 ## License
 
