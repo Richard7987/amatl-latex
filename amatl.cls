@@ -134,13 +134,13 @@
   \RaggedRight\hyphenpenalty=10000 \exhyphenpenalty=10000
   {\Huge\bfseries\color{onprimary}\amatl@title\par}%
   \ifx\amatl@subtitle\@empty\else
-    \vspace{0.15em}{\LARGE\color{onprimary}\amatl@subtitle\par}%
+    \vspace{0.45em}{\LARGE\color{onprimary}\amatl@subtitle\par}%
   \fi
   \ifx\amatl@authors\@empty\else
-    \vspace{0.6em}{\Large\bfseries\color{onprimary}\amatl@authors\par}%
+    \vspace{0.85em}{\Large\bfseries\color{onprimary}\amatl@authors\par}%
   \fi
   \ifx\amatl@affiliation\@empty\else
-    \vspace{0.15em}{\large\color{onprimarymuted}\amatl@affiliation\par}%
+    \vspace{0.3em}{\large\color{onprimarymuted}\amatl@affiliation\par}%
   \fi}
 
 \newcommand\amatl@header{%
@@ -247,6 +247,7 @@
   \normalsize\color{black!92}
   \amatl@placefooter
   \amatl@header
+  \hrule\@height\z@
   \ifnum\amatl@columns>1 \begin{multicols*}{\amatl@columns}\fi}
 \AtEndDocument{%
   \ifnum\amatl@columns>1 \end{multicols*}\fi}
