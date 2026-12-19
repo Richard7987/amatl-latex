@@ -75,6 +75,10 @@ Need charts, diagrams or a different look? **[Amatl Pro for LaTeX](https://nezzo
 | Code | One file | Split into modules: palettes, header, elements, charts, columns |
 | Examples | This template | 3 complete posters (source and PDF) |
 
+## Showcase
+
+Made a poster with Amatl? [Share it](https://github.com/Richard7987/amatl-latex/issues/new?template=showcase.yml), and it may be featured alongside the examples.
+
 ## License
 
 MIT No Attribution (MIT-0).

@@ -1,0 +1,61 @@
+name: Share your poster
+description: Show a poster you made with Amatl. Selected posters are featured with a credit to you.
+title: "Showcase: "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your work. Selected posters are featured with a credit and a link to your work.
+        Everything you post here is public, so only include what you are happy to publish.
+  - type: textarea
+    id: poster
+    attributes:
+      label: Poster
+      description: Drag a PNG or JPG of the poster here (at least 1500 px on the long side). A PDF works too.
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Poster title
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: How the poster should be credited, for example "Ana Torres et al., Example University".
+    validations:
+      required: true
+  - type: input
+    id: event
+    attributes:
+      label: Event and year
+      description: Conference, school or meeting where it was presented.
+      placeholder: "AAS 247, 2026"
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Optional. Paper, project page or repository to link from the showcase.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Amatl (Typst, free)
+        - Amatl Pro (Typst)
+        - Amatl (LaTeX, free)
+        - Amatl Pro (LaTeX)
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I am an author of this poster and my co-authors agree to share it.
+          required: true
+        - label: I allow the poster image and the details above to be published on nezzontli.xyz and in the Amatl README.
+          required: true
