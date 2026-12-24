@@ -8,7 +8,7 @@ An academic poster class for LaTeX: a full-width title band, numbered section ba
 
 ## Usage
 
-Copy `amatl.cls` next to your `.tex` file, or open the template on Overleaf, then:
+Copy `amatl.cls` next to your `.tex` file, or [open the template on Overleaf](https://www.overleaf.com/latex/templates/amatl/cjnzjnppctzt), then:
 
 ```latex
 \documentclass[a0, columns=3]{amatl}
