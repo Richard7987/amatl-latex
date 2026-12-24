@@ -1,5 +1,7 @@
 # Amatl for LaTeX
 
+[![Open in Overleaf](https://img.shields.io/badge/Open_in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/latex/templates/amatl/cjnzjnppctzt)
+
 An academic poster class for LaTeX: a full-width title band, numbered section bars, callout boxes, badges, and tables and captions styled from one color palette. Text and spacing scale with the page, so the same source prints on A0 or A1.
 
 ![Amatl poster](thumbnail.png)
